@@ -13,6 +13,7 @@ module.exports = {
         20: "#EFF0F6",
         21: "#EEEDED",
         25: "#E0E0E0",
+        30: "#CCCCCC",
         40: "#A7A7A7",
         60: "#686868",
       },

@@ -15,9 +15,14 @@ export function Button({ title, disabled, className, ...rest }: ButtonProps) {
       accessibilityState={{ disabled }}
       disabled={disabled}
       {...rest}
-      className={cn("flex h-[52px] items-center justify-center rounded-lg bg-primary color-black", className)}
+      className={cn(
+        "flex h-[52px] items-center justify-center rounded-lg bg-primary disabled:bg-primary-ultra-light",
+        className,
+      )}
     >
-      <Text className="text-sm font-medium uppercase">{title}</Text>
+      <Text disabled={disabled} className="text-sm font-medium uppercase color-secondary disabled:color-gray-60">
+        {title}
+      </Text>
     </Pressable>
   );
 }

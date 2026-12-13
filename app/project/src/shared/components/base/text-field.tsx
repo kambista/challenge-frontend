@@ -1,6 +1,7 @@
 import type { ComponentProps, ReactNode } from "react";
 import { TextInput, View } from "react-native";
 
+import { fieldBoxClassName } from "@/shared/styles/field-box";
 import { cn } from "@/shared/utils/cn";
 
 export type TextFieldProps = ComponentProps<typeof TextInput> & {
@@ -11,13 +12,7 @@ export type TextFieldProps = ComponentProps<typeof TextInput> & {
 
 export function TextField({ trailing, className, inputClassName, style, invalid, ...rest }: TextFieldProps) {
   return (
-    <View
-      className={cn(
-        "h-11 flex-row items-center gap-2 rounded-lg border border-gray-25 px-4",
-        invalid && "border-red",
-        className,
-      )}
-    >
+    <View className={fieldBoxClassName({ invalid }, className)}>
       <TextInput
         textAlignVertical="center"
         autoCapitalize="none"

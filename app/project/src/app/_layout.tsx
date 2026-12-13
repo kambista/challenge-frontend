@@ -6,9 +6,10 @@ import { Stack } from "expo-router";
 import * as SplashScreen from "expo-splash-screen";
 import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
+import { SafeAreaProvider } from "react-native-safe-area-context";
 
 import { appFonts } from "@/core/fonts/fonts";
-import { useIsLoggedIn, useIsOnboardingDone } from "@/features/auth/store/session.store";
+import { useIsLoggedIn, useIsOnboardingDone } from "@/entities/session/session.store";
 
 SplashScreen.preventAutoHideAsync();
 
@@ -28,7 +29,8 @@ export default function RootLayout() {
   }
 
   return (
-    <>
+    // NativeWind reads `*-safe` insets only from a provider rendered in app code; Expo Router's built-in one does not feed them.
+    <SafeAreaProvider>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Protected guard={!isLoggedIn}>
@@ -43,6 +45,6 @@ export default function RootLayout() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
-    </>
+    </SafeAreaProvider>
   );
 }

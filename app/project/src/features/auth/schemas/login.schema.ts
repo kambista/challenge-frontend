@@ -1,7 +1,9 @@
 import * as yup from "yup";
 
+import { userValidation } from "@/entities/user/validation";
+
 export const loginSchema = yup.object({
-  email: yup.string().trim().required("Ingresa tu correo electrónico").email("Ingresa un correo electrónico válido"),
+  email: userValidation.email,
   password: yup.string().required("Ingresa tu contraseña"),
   remember: yup.boolean().required(),
 });

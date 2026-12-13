@@ -1,5 +1,5 @@
 import type { User } from "@/entities/user/types";
-import { useSessionStore } from "@/features/auth/store/session.store";
+import { useSessionStore } from "@/entities/session/session.store";
 
 type SignInCredentials = {
   email: string;

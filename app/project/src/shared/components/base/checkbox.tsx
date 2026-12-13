@@ -1,4 +1,4 @@
-import type { ComponentProps } from "react";
+import type { ComponentProps, ReactNode } from "react";
 import { Pressable, View } from "react-native";
 
 import { Text } from "@/shared/components/base/text";
@@ -8,7 +8,7 @@ import { cn } from "@/shared/utils/cn";
 type CheckboxProps = Omit<ComponentProps<typeof Pressable>, "children" | "onPress"> & {
   checked: boolean;
   onCheckedChange: (checked: boolean) => void;
-  label?: string;
+  label?: ReactNode;
 };
 
 export function Checkbox({ checked, onCheckedChange, label, disabled, className, ...rest }: CheckboxProps) {
@@ -16,11 +16,10 @@ export function Checkbox({ checked, onCheckedChange, label, disabled, className,
     <Pressable
       accessibilityRole="checkbox"
       accessibilityState={{ checked, disabled }}
-      accessibilityLabel={label}
       disabled={disabled}
       onPress={() => onCheckedChange(!checked)}
       hitSlop={8}
-      className={cn("flex-row items-center gap-2", disabled && "opacity-50", className)}
+      className={cn("flex flex-row items-center gap-2", disabled && "opacity-50", className)}
       {...rest}
     >
       <View
@@ -31,7 +30,7 @@ export function Checkbox({ checked, onCheckedChange, label, disabled, className,
       >
         {checked && <CheckIcon size={16} className="text-white" />}
       </View>
-      {label && <Text className="text-xs font-medium text-gray-60">{label}</Text>}
+      {label && <Text className="shrink text-xs font-medium text-gray-60">{label}</Text>}
     </Pressable>
   );
 }

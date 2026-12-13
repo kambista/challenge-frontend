@@ -1,5 +1,5 @@
 import { createContext, type ReactNode, useContext, useEffect } from "react";
-import { Modal, Pressable, StyleSheet, useWindowDimensions } from "react-native";
+import { Modal, Pressable, useWindowDimensions } from "react-native";
 import { GestureDetector, GestureHandlerRootView, type PanGesture, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
   Extrapolation,
@@ -11,7 +11,6 @@ import Animated, {
 import { scheduleOnRN } from "react-native-worklets";
 
 import { useBoolean } from "@/shared/hooks/use-boolean";
-import { cn } from "@/shared/utils/cn";
 
 const ANIMATION_MS = 250;
 const CLOSE_DISTANCE_RATIO = 0.3;
@@ -22,30 +21,34 @@ const DragGestureContext = createContext<PanGesture | null>(null);
 type BottomSheetProps = {
   visible: boolean;
   onClose: () => void;
-  className?: string;
   children: ReactNode;
 };
 
-function BottomSheetRoot({ visible, onClose, className, children }: BottomSheetProps) {
+function BottomSheetRoot({ visible, onClose, children }: BottomSheetProps) {
   const { height: windowHeight } = useWindowDimensions();
   const { value: mounted, setTrue: mount, setFalse: unmount } = useBoolean(visible);
 
   const translateY = useSharedValue(windowHeight);
   const sheetHeight = useSharedValue(windowHeight);
+  const isLaidOut = useSharedValue(false);
 
   if (visible && !mounted) mount();
 
+  // Starts once the Modal is on screen: started on mount, the sheet flashed at its final spot before sliding in.
+  const slideIn = () => {
+    translateY.set(withTiming(0, { duration: ANIMATION_MS }));
+  };
+
   useEffect(() => {
-    if (visible) {
-      translateY.set(withTiming(0, { duration: ANIMATION_MS }));
-      return;
-    }
+    if (visible) return;
     translateY.set(
       withTiming(sheetHeight.get(), { duration: ANIMATION_MS }, (finished) => {
-        if (finished) scheduleOnRN(unmount);
+        if (!finished) return;
+        isLaidOut.set(false);
+        scheduleOnRN(unmount);
       }),
     );
-  }, [visible, translateY, sheetHeight, unmount]);
+  }, [visible, translateY, sheetHeight, isLaidOut, unmount]);
 
   const dragGesture = usePanGesture({
     activeOffsetY: 10,
@@ -68,6 +71,7 @@ function BottomSheetRoot({ visible, onClose, className, children }: BottomSheetP
   }));
 
   const sheetStyle = useAnimatedStyle(() => ({
+    opacity: isLaidOut.get() ? 1 : 0,
     transform: [{ translateY: translateY.get() }],
   }));
 
@@ -78,16 +82,22 @@ function BottomSheetRoot({ visible, onClose, className, children }: BottomSheetP
       animationType="none"
       statusBarTranslucent
       navigationBarTranslucent
+      onShow={slideIn}
       onRequestClose={onClose}
     >
-      <GestureHandlerRootView style={styles.fill}>
-        <Animated.View style={[styles.backdrop, backdropStyle]}>
-          <Pressable accessibilityRole="button" accessibilityLabel="Cerrar" style={styles.fill} onPress={onClose} />
+      {/* The Modal can paint a frame before it has its real size, which places the sheet off its anchor; it stays hidden until then. */}
+      <GestureHandlerRootView
+        onLayout={(event) => {
+          if (event.nativeEvent.layout.height > 0) isLaidOut.set(true);
+        }}
+      >
+        <Animated.View className="absolute inset-0 bg-black/40" style={backdropStyle}>
+          <Pressable accessibilityRole="button" accessibilityLabel="Cerrar" className="flex-1" onPress={onClose} />
         </Animated.View>
         <DragGestureContext.Provider value={dragGesture}>
           <Animated.View
             accessibilityViewIsModal
-            className={cn("pb-safe absolute bottom-0 left-0 right-0 rounded-t-[20px] bg-white", className)}
+            className="pb-safe absolute bottom-0 left-0 right-0 rounded-t-[20px] bg-white"
             style={sheetStyle}
             onLayout={(event) => {
               sheetHeight.set(event.nativeEvent.layout.height);
@@ -110,9 +120,4 @@ function BottomSheetDragArea({ children }: { children: ReactNode }) {
 
 export const BottomSheet = Object.assign(BottomSheetRoot, {
   DragArea: BottomSheetDragArea,
-});
-
-const styles = StyleSheet.create({
-  fill: { flex: 1 },
-  backdrop: { position: "absolute", top: 0, right: 0, bottom: 0, left: 0, backgroundColor: "rgba(0, 0, 0, 0.4)" },
 });

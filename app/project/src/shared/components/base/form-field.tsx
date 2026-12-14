@@ -4,11 +4,11 @@ import { View } from "react-native";
 
 import { Text } from "@/shared/components/base/text";
 
-interface FormFieldProps {
+type FormFieldProps = {
   label: string;
   error?: string;
   className?: string;
-}
+};
 
 export function FormField(props: PropsWithChildren<FormFieldProps>) {
   return (

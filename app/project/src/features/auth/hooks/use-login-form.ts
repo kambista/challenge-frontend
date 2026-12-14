@@ -3,6 +3,7 @@ import { useForm } from "react-hook-form";
 
 import { useSignIn } from "@/features/auth/hooks/use-sign-in";
 import { type LoginFormValues, loginSchema } from "@/features/auth/schemas/login.schema";
+import { defaultFormConfig } from "@/shared/config/form";
 
 const defaultValues: LoginFormValues = { email: "", password: "", remember: false };
 
@@ -11,8 +12,7 @@ export function useLoginForm() {
   const form = useForm<LoginFormValues>({
     resolver: yupResolver(loginSchema),
     defaultValues,
-    mode: "onTouched",
-    reValidateMode: "onChange",
+    ...defaultFormConfig,
   });
   const { isValid, isSubmitting, errors } = form.formState;
 

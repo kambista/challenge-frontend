@@ -38,6 +38,7 @@ module.exports = {
         DEFAULT: "#456DD3",
         lighter: "#D2E9FF",
         "ultra-light": "#E8EEF4",
+        dark: "#082774",
       },
     },
     extend: {

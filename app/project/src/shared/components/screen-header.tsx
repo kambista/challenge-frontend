@@ -4,14 +4,12 @@ import { BackHandler, Pressable, View } from "react-native";
 
 import { Text } from "@/shared/components/base/text";
 import { ChevronBackIcon } from "@/shared/components/icons/chevron-back-icon";
-import { cn } from "@/shared/utils/cn";
 
 type ScreenHeaderProps = {
   title: string;
   onBack?: () => void;
   hideBackAction?: boolean;
   trailingAction?: ReactNode;
-  className?: string;
 };
 
 function defaultGoBack() {
@@ -23,9 +21,9 @@ function defaultGoBack() {
   BackHandler.exitApp();
 }
 
-export function ScreenHeader({ title, onBack, hideBackAction, trailingAction, className }: ScreenHeaderProps) {
+export function ScreenHeader({ title, onBack, hideBackAction, trailingAction }: ScreenHeaderProps) {
   return (
-    <View className={cn("h-9 flex-row items-center gap-4 px-6", className)}>
+    <View className="h-9 flex-row items-center gap-4 px-6">
       <View className="min-w-6 flex-1 items-start">
         {!hideBackAction && (
           <Pressable

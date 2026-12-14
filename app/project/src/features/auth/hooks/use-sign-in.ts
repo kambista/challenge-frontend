@@ -18,7 +18,7 @@ async function mockSignIn({ email, password }: SignInCredentials): Promise<User>
   const isValid = email.toLowerCase() === MOCK_CREDENTIALS.email && password === MOCK_CREDENTIALS.password;
   if (!isValid) throw new Error("Invalid credentials");
 
-  return { id: "mock-id", email, onboardingCompleted: false };
+  return { id: "mock-id", email, profile: null, onboardingCompleted: false };
 }
 
 export function useSignIn() {

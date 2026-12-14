@@ -14,7 +14,7 @@ export default function LoginScreen() {
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
-      <KeyboardAvoidingView className="flex-1">
+      <KeyboardAvoidingView behavior="padding" className="flex-1">
         <ScrollView
           contentContainerClassName="flex-grow px-6"
           keyboardShouldPersistTaps="handled"

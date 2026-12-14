@@ -34,6 +34,10 @@ module.exports = {
         DEFAULT: "#FF3D4A",
         lighter: "#F1E1E4",
       },
+      brown: {
+        lighter: "#F9F0E9",
+        dark: "#7B3F0A",
+      },
       blue: {
         DEFAULT: "#456DD3",
         lighter: "#D2E9FF",

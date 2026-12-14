@@ -14,14 +14,10 @@ export function useLoginForm() {
     defaultValues,
     ...defaultFormConfig,
   });
-  const { isValid, isSubmitting, errors } = form.formState;
+  const { isValid, isSubmitting } = form.formState;
 
   const submit = form.handleSubmit(async ({ email, password }) => {
-    try {
-      await signIn({ email, password });
-    } catch {
-      form.setError("root", { message: "Correo o contraseña incorrectos." });
-    }
+    await signIn({ email, password });
   });
 
   const onSubmit = () => {
@@ -33,6 +29,5 @@ export function useLoginForm() {
     onSubmit,
     isSubmitting,
     canSubmit: isValid && !isSubmitting,
-    submitError: errors.root?.message,
   };
 }

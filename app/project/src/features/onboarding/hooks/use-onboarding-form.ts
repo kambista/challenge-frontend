@@ -24,15 +24,12 @@ export function useOnboardingForm() {
     defaultValues,
     ...defaultFormConfig,
   });
-  const { isValid, isSubmitting, errors } = form.formState;
+  const { isValid, isSubmitting } = form.formState;
 
   const submit = form.handleSubmit(async ({ acceptedTerms, acceptedPrivacy, ...profile }) => {
-    try {
-      await updateProfile(profile);
-    } catch {
-      form.setError("root", { message: "No pudimos guardar tus datos. Inténtalo de nuevo." });
-      return;
-    }
+    const saved = await updateProfile(profile);
+    if (!saved) return;
+
     // Replaces the form so going back cannot resubmit a profile that is already saved.
     router.replace("/onboarding/success");
   });
@@ -46,6 +43,5 @@ export function useOnboardingForm() {
     onSubmit,
     isSubmitting,
     canSubmit: isValid && !isSubmitting,
-    submitError: errors.root?.message,
   };
 }

@@ -8,6 +8,7 @@ import { StatusBar } from "expo-status-bar";
 import { useEffect } from "react";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { GlobalErrorSheet } from "@/core/errors/global-error-sheet";
 import { appFonts } from "@/core/fonts/fonts";
 import { useIsLoggedIn, useIsOnboardingDone } from "@/entities/session/session.store";
 
@@ -45,6 +46,7 @@ export default function RootLayout() {
           <Stack.Screen name="(app)" />
         </Stack.Protected>
       </Stack>
+      <GlobalErrorSheet />
     </SafeAreaProvider>
   );
 }

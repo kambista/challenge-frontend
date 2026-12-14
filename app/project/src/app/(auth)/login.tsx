@@ -10,7 +10,7 @@ import { Image, KeyboardAvoidingView, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function LoginScreen() {
-  const { control, onSubmit, canSubmit, submitError } = useLoginForm();
+  const { control, onSubmit, canSubmit } = useLoginForm();
 
   return (
     <SafeAreaView className="flex-1 bg-white" edges={["top", "bottom"]}>
@@ -70,7 +70,6 @@ export default function LoginScreen() {
               <Text className="text-xs font-medium text-gray-60 underline">¿Olvidaste tu contraseña?</Text>
             </View>
           </View>
-          {submitError && <Text className="mt-6 text-center text-xs text-red">{submitError}</Text>}
           <Button title="inicia sesión" className="mt-[87px]" disabled={!canSubmit} onPress={onSubmit} />
           <Text className="mt-[26px] text-center text-gray-60">
             ¿No tienes cuenta? <Text className="text-gray-60 underline">Regístrate aquí</Text>

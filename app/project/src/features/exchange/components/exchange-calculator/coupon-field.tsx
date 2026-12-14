@@ -17,7 +17,8 @@ export function CouponField({ className }: CouponFieldProps) {
         placeholder="Ingresa el cupón"
         autoCapitalize="characters"
         style={{ includeFontPadding: false }}
-        className="flex-1 rounded-l-xl border border-r-0 border-gray-30 p-0 text-center font-montserrat text-sm text-black placeholder:text-gray-40"
+        className="flex-1 rounded-l-xl border border-r-0 border-gray-30 p-0 text-center font-montserrat text-sm text-black"
+        placeholderClassName="text-gray-40"
       />
       <Pressable
         accessibilityRole="button"

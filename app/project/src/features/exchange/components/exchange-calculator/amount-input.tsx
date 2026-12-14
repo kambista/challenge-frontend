@@ -20,7 +20,8 @@ export function AmountInput({ value, onChangeText }: AmountInputProps) {
       placeholder="0.00"
       keyboardType="decimal-pad"
       style={{ includeFontPadding: false }}
-      className="p-0 font-montserrat text-xl font-bold text-secondary placeholder:text-secondary-lighter"
+      className="p-0 font-montserrat text-xl font-bold text-secondary"
+      placeholderClassName="text-secondary-lighter"
     />
   );
 }

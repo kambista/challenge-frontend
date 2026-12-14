@@ -10,5 +10,6 @@
   "editor.quickSuggestions": {
     "strings": "on"
   },
-  "tailwindCSS.classFunctions": ["nw"]
+  "tailwindCSS.classFunctions": ["nw"],
+  "tailwindCSS.classAttributes": ["className", "placeholderClassName"]
 }

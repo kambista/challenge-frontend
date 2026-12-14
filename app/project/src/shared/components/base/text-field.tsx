@@ -10,7 +10,15 @@ export type TextFieldProps = ComponentProps<typeof TextInput> & {
   inputClassName?: string;
 };
 
-export function TextField({ trailing, className, inputClassName, style, invalid, ...rest }: TextFieldProps) {
+export function TextField({
+  trailing,
+  className,
+  inputClassName,
+  placeholderClassName,
+  style,
+  invalid,
+  ...rest
+}: TextFieldProps) {
   return (
     <View className={fieldBoxClassName({ invalid }, className)}>
       <TextInput
@@ -18,7 +26,8 @@ export function TextField({ trailing, className, inputClassName, style, invalid,
         autoCapitalize="none"
         {...rest}
         style={[{ includeFontPadding: false }, style]}
-        className={cn("h-full flex-1 p-0 font-montserrat text-sm text-black placeholder:text-gray-40", inputClassName)}
+        className={cn("h-full flex-1 p-0 font-montserrat text-sm text-black", inputClassName)}
+        placeholderClassName={cn("text-gray-40", placeholderClassName)}
       />
       {trailing}
     </View>

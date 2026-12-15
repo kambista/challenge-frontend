@@ -31,7 +31,7 @@ export default function RootLayout() {
   }
 
   return (
-    // NativeWind reads `*-safe` insets only from a provider rendered in app code; Expo Router's built-in one does not feed them.
+    // for NativeWind reads `*-safe` insets
     <SafeAreaProvider>
       {/* Reports the keyboard inside Modals too, where React Native's own keyboard events don't reach on Android. */}
       <KeyboardProvider>
@@ -47,6 +47,7 @@ export default function RootLayout() {
 
           <Stack.Protected guard={isLoggedIn && isOnboardingDone}>
             <Stack.Screen name="(app)" />
+            <Stack.Screen name="transaction" />
           </Stack.Protected>
         </Stack>
         <GlobalErrorSheet />

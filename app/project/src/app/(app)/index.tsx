@@ -1,7 +1,6 @@
 import { Image, ScrollView } from "react-native";
 
 import { ExchangeCalculator } from "@/features/exchange/components/exchange-calculator";
-import { Button } from "@/shared/components/base/button";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function HomeScreen() {
@@ -15,7 +14,6 @@ export default function HomeScreen() {
           className="mx-auto mb-14 mt-[10px]"
         />
         <ExchangeCalculator />
-        <Button title="Iniciar operación" className="mt-4" />
       </ScrollView>
     </SafeAreaView>
   );

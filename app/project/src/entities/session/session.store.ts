@@ -7,20 +7,7 @@ type SessionState = {
 };
 
 const store = create<SessionState>()(() => ({
-  // TODO: temporary, starts signed in and past onboarding to work on the main app. Restore to null.
-  user: {
-    id: "mock-id",
-    email: "user@kambista.com",
-    profile: {
-      fullName: "Usuario Kambista",
-      documentType: "dni",
-      documentNumber: "87654321",
-      phone: "987654321",
-      birthDate: "15/04/1995",
-      previousExchangePlace: "1",
-    },
-    onboardingCompleted: true,
-  },
+  user: null,
 }));
 
 const actions = {

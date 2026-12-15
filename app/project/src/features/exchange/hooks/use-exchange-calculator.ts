@@ -1,9 +1,11 @@
 import { isCancel } from "axios";
+import { router } from "expo-router";
 import { useEffect, useState } from "react";
 
 import { useExchangeRate, useExchangeRateStore } from "@/entities/exchange/exchange-rate.store";
 import type { ExchangeOperation } from "@/entities/exchange/types";
 import { getCurrenciesForOperation, getOppositeOperation } from "@/entities/exchange/utils";
+import { useTransactionStore } from "@/entities/transaction/transaction.store";
 import { calculateExchange, type ExchangeCalculation } from "@/features/exchange/api/calculate-exchange";
 import { resolveApiError } from "@/shared/api/api-error";
 import { useBoolean } from "@/shared/hooks/use-boolean";
@@ -68,6 +70,21 @@ export function useExchangeCalculator() {
     if (hasAmount) isLoading.setTrue();
   };
 
+  const isCalculating = hasAmount && isLoading.value;
+  const quotedCalculation = hasAmount && !isCalculating && calculation?.canOperate ? calculation : null;
+
+  const startTransaction = () => {
+    if (!quotedCalculation) return;
+    useTransactionStore.actions.start({
+      operation,
+      amountSent: numericAmount,
+      amountReceived: quotedCalculation.exchange,
+      rate: quotedCalculation.rate,
+      coupon: null,
+    });
+    router.push("/transaction/complete");
+  };
+
   return {
     rate,
     operation,
@@ -78,6 +95,8 @@ export function useExchangeCalculator() {
     swapCurrencies: () => selectOperation(getOppositeOperation(operation)),
     received: calculation?.exchange ?? 0,
     savings: calculation?.savings,
-    isCalculating: hasAmount && isLoading.value,
+    isCalculating,
+    canStartTransaction: quotedCalculation !== null,
+    startTransaction,
   };
 }

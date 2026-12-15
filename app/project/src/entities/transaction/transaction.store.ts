@@ -7,7 +7,6 @@ import type {
   TransactionVoucher,
 } from "@/entities/transaction/types";
 
-// There is no service for how long a quote holds, so this follows the time Kambista shows in its app.
 const RATE_HOLD_MS = 15 * 60 * 1000;
 
 type TransactionState = {
@@ -30,7 +29,6 @@ const initialState: TransactionState = {
 const store = create<TransactionState>()(() => initialState);
 
 const actions = {
-  /** Starts a new transaction, dropping whatever an unfinished one left behind. */
   start: (quote: Omit<TransactionQuote, "rateExpiresAt">) =>
     store.setState({ ...initialState, quote: { ...quote, rateExpiresAt: Date.now() + RATE_HOLD_MS } }),
   saveDetails: (details: TransactionDetails) => store.setState({ details }),

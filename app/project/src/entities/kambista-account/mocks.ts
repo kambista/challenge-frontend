@@ -13,5 +13,4 @@ export const KAMBISTA_ACCOUNTS: KambistaAccount[] = [
   { ...KAMBISTA, bankId: "5", currency: "USD", number: "0007654321111" },
 ];
 
-/** Interbank receives interbank transfers from the banks Kambista has no account in. */
 export const FALLBACK_KAMBISTA_BANK_ID = "2";

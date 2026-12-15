@@ -1,4 +1,4 @@
-import { createContext, type ReactNode, useContext, useEffect } from "react";
+import { createContext, type ReactNode, useContext, useEffect, useEffectEvent } from "react";
 import { Modal, Pressable, useWindowDimensions } from "react-native";
 import { GestureDetector, GestureHandlerRootView, type PanGesture, usePanGesture } from "react-native-gesture-handler";
 import Animated, {
@@ -21,10 +21,12 @@ const DragGestureContext = createContext<PanGesture | null>(null);
 type BottomSheetProps = {
   visible: boolean;
   onClose: () => void;
+  /** Runs once the sheet has left the screen, e.g. to open another sheet without two modals on screen at once. */
+  onClosed?: () => void;
   children: ReactNode;
 };
 
-function BottomSheetRoot({ visible, onClose, children }: BottomSheetProps) {
+function BottomSheetRoot({ visible, onClose, onClosed, children }: BottomSheetProps) {
   const { height: windowHeight } = useWindowDimensions();
   const { value: mounted, setTrue: mount, setFalse: unmount } = useBoolean(visible);
 
@@ -33,6 +35,13 @@ function BottomSheetRoot({ visible, onClose, children }: BottomSheetProps) {
   const isLaidOut = useSharedValue(false);
 
   if (visible && !mounted) mount();
+
+  const finishClosing = useEffectEvent(() => {
+    // A sheet that starts hidden also runs the close animation, but it never opened.
+    if (!mounted) return;
+    unmount();
+    onClosed?.();
+  });
 
   // Starts once the Modal is on screen: started on mount, the sheet flashed at its final spot before sliding in.
   const slideIn = () => {
@@ -45,10 +54,10 @@ function BottomSheetRoot({ visible, onClose, children }: BottomSheetProps) {
       withTiming(sheetHeight.get(), { duration: ANIMATION_MS }, (finished) => {
         if (!finished) return;
         isLaidOut.set(false);
-        scheduleOnRN(unmount);
+        scheduleOnRN(finishClosing);
       }),
     );
-  }, [visible, translateY, sheetHeight, isLaidOut, unmount]);
+  }, [visible, translateY, sheetHeight, isLaidOut]);
 
   const dragGesture = usePanGesture({
     activeOffsetY: 10,

@@ -8,6 +8,12 @@ export function getRateForOperation(operation: ExchangeOperation, rate: Exchange
   return operation === "buy" ? rate.bid : rate.ask;
 }
 
+/** The amount received in the other currency: dollars are bought at the bid, and sold at the ask. */
+export function convertAmount(origin: Currency, amount: number, rate: ExchangeRate) {
+  const converted = origin === "USD" ? amount * rate.bid : amount / rate.ask;
+  return Math.round(converted * 100) / 100;
+}
+
 export function getOppositeOperation(operation: ExchangeOperation): ExchangeOperation {
   return operation === "buy" ? "sell" : "buy";
 }

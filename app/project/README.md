@@ -99,7 +99,8 @@ Datos que disparan errores del mock:
 
 ### Calculadora
 
-- El tipo de cambio y la cotización vienen de la API de Kambista (`/v1/exchange/kambista/current` y `/v1/exchange/calculates`). Si la API falla, se muestra el sheet de errores y no se puede iniciar la operación.
+- El tipo de cambio y la cotización vienen de la API de Kambista (`/v1/exchange/kambista/current` y `/v1/exchange/calculates`).
+- **Respaldo local:** el servicio de tipo de cambio llegó a caerse durante el desarrollo, así que se agregó un cálculo local para poder seguir probando el app. Si cualquiera de las dos llamadas falla (sin conexión, timeout o error del servicio), la app usa un tipo de cambio fijo (`FALLBACK_EXCHANGE_RATE` en `entities/exchange/constants.ts`: compra **3.40**, venta **3.46**) y devuelve la cotización con la misma forma que la API: siempre permite operar y no muestra ahorro. En ese caso no aparece el sheet de errores y la operación se puede iniciar normalmente.
 - "Iniciar operación" se habilita solo con un monto mayor a 0 y una cotización válida.
 - El campo de cupón no aplica descuentos.
 

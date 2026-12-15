@@ -1,4 +1,4 @@
-import { File } from "expo-file-system";
+import { getDocumentAsync } from "expo-document-picker";
 import type { ReactNode } from "react";
 import { Pressable } from "react-native";
 
@@ -33,12 +33,12 @@ export function FileField({
   className,
 }: FileFieldProps) {
   const pick = async () => {
-    const picked = await File.pickFileAsync({ mimeTypes });
+    const picked = await getDocumentAsync({ type: mimeTypes });
     onPickerClose?.();
     if (picked.canceled) return;
 
-    const { name, uri, size, type } = picked.result;
-    onValueChange({ name, uri, size, mimeType: type });
+    const { name, uri, size, mimeType } = picked.assets[0];
+    onValueChange({ name, uri, size: size ?? 0, mimeType: mimeType ?? "" });
   };
 
   return (
